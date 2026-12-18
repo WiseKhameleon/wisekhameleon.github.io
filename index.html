@@ -71,6 +71,33 @@
       0%,100%{border-radius:52% 48% 50% 50% / 56% 56% 44% 44%}
       50%{border-radius:47% 53% 52% 48% / 52% 58% 42% 48%}
     }
+    /* Cromo pulido: esferas más metálicas, de alto contraste */
+    .m.cr{scale:none; border-radius:50%; animation:drift 16s ease-in-out infinite;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(5,7,10,.9) 100%),
+        radial-gradient(ellipse 34% 12% at 36% 22%, rgba(255,255,255,.95), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #cfd6dd 26%, #6d7680 42%, #0b0e12 49%, #15191e 55%, #4d555e 66%, #b9c1c9 84%, #f2f5f7 100%);
+      box-shadow:0 22px 40px rgba(5,15,30,.45), inset 0 -6px 12px rgba(255,255,255,.55), inset 0 6px 14px rgba(0,0,0,.4)}
+    .m.cr::after{left:18%; top:12%; width:24%; height:12%; border-radius:40%;
+      background:linear-gradient(180deg, #fff, rgba(255,255,255,.2))}
+
+    /* Ferrofluido: manchas negras brillantes que se funden */
+    .ferro{position:absolute; width:190px; height:190px; animation:drift 18s ease-in-out infinite}
+    .ferro svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+    .ferro circle{transform-box:fill-box; transform-origin:center}
+    .ferro .c0{animation:pulse 5s ease-in-out infinite}
+    .ferro .s1{animation:orbit1 7s ease-in-out infinite}
+    .ferro .s2{animation:orbit2 9s ease-in-out infinite}
+    .ferro .s3{animation:orbit3 6s ease-in-out infinite}
+    .ferro .s4{animation:orbit4 11s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.08,.94)}}
+    @keyframes orbit1{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,20px)}}
+    @keyframes orbit2{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-22px)}}
+    @keyframes orbit3{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,26px)}}
+    @keyframes orbit4{0%,100%{transform:translate(0,0)}40%{transform:translate(-30px,-16px)}70%{transform:translate(-8px,-30px)}}
+    @media (prefers-reduced-motion:reduce){.ferro,.ferro circle{animation:none!important}}
+    @media (max-width:560px){.ferro.f2{display:none}.ferro{width:130px;height:130px}}
+
     @keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(14px,-22px)}66%{transform:translate(-10px,12px)}}
     @keyframes spin{to{transform:rotate(360deg)}}
     @media (prefers-reduced-motion:reduce){.m,.m:not(.bi),.m::before,.core,.ring{animation:none!important}}
@@ -190,11 +217,43 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2578423485218635" crossorigin="anonymous"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ferro-goo" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+        <feGaussianBlur in="goo" stdDeviation="4" result="gb"/>
+        <feSpecularLighting in="gb" surfaceScale="9" specularConstant=".9" specularExponent="45" lighting-color="#ffffff" result="spec">
+          <feDistantLight azimuth="225" elevation="38"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="goo" operator="in" result="shine"/>
+        <feMerge><feMergeNode in="goo"/><feMergeNode in="shine"/></feMerge>
+      </filter>
+      <g id="ferro-shape" filter="url(#ferro-goo)" fill="#08090b">
+        <circle class="c0" cx="100" cy="106" r="30"/>
+        <circle class="c0" cx="96" cy="70" r="17"/>
+        <circle class="c0" cx="130" cy="86" r="16"/>
+        <circle class="c0" cx="66" cy="92" r="15"/>
+        <circle class="c0" cx="126" cy="128" r="17"/>
+        <circle class="c0" cx="76" cy="132" r="16"/>
+        <circle class="s1" cx="150" cy="58" r="9"/>
+        <circle class="s2" cx="48" cy="150" r="8"/>
+        <circle class="s3" cx="58" cy="56" r="7"/>
+        <circle class="s4" cx="158" cy="140" r="10"/>
+        <circle class="s1" cx="104" cy="164" r="6"/>
+        <circle class="s3" cx="172" cy="98" r="4"/>
+        <circle class="s2" cx="34" cy="104" r="4"/>
+      </g>
+    </defs>
+  </svg>
   <div class="orbs" aria-hidden="true">
     <span class="m bi" style="left:4%;top:16%;width:70px;height:70px;animation-duration:15s"></span>
     <span class="m" style="left:22%;top:70%;width:34px;height:34px;animation-duration:11s;animation-delay:-4s"></span>
     <span class="m bi" style="left:46%;top:8%;width:22px;height:22px;animation-duration:9s;animation-delay:-2s"></span>
-    <span class="m" style="left:58%;top:58%;width:96px;height:96px;animation-duration:19s;animation-delay:-7s;opacity:.85"></span>
+    <span class="m cr" style="left:58%;top:58%;width:96px;height:96px;animation-duration:19s;animation-delay:-7s"></span>
+    <span class="m cr" style="left:38%;top:86%;width:40px;height:40px;animation-duration:13s;animation-delay:-2s"></span>
+    <div class="ferro f1" style="left:-30px;top:78%"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ferro-shape"/></svg></div>
+    <div class="ferro f2" style="right:2%;top:46%;width:150px;height:150px;animation-delay:-6s"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ferro-shape"/></svg></div>
     <span class="m bi" style="left:86%;top:30%;width:52px;height:52px;animation-duration:13s;animation-delay:-5s"></span>
     <span class="m" style="left:92%;top:80%;width:26px;height:26px;animation-duration:10s;animation-delay:-3s"></span>
     <span class="m bi" style="left:12%;top:44%;width:18px;height:18px;animation-duration:8s;animation-delay:-6s"></span>
@@ -221,7 +280,7 @@
       </div>
       <div class="stage" role="img" aria-label="Esfera metálica de bismuto con esferas de mercurio en órbita">
         <div class="halo"></div>
-        <div class="ring"><span class="m"></span></div>
+        <div class="ring"><span class="m cr"></span></div>
         <div class="ring r2"><span class="m bi"></span></div>
         <div class="core"><span class="m bi"></span></div>
       </div>
