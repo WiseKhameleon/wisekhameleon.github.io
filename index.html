@@ -223,13 +223,23 @@
         <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
         <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
         <feGaussianBlur in="goo" stdDeviation="4" result="gb"/>
-        <feSpecularLighting in="gb" surfaceScale="9" specularConstant=".9" specularExponent="45" lighting-color="#ffffff" result="spec">
+        <feSpecularLighting in="gb" surfaceScale="10" specularConstant=".6" specularExponent="80" lighting-color="#ffffff" result="spec">
           <feDistantLight azimuth="225" elevation="38"/>
         </feSpecularLighting>
-        <feComposite in="spec" in2="goo" operator="in" result="shine"/>
+        <feComposite in="spec" in2="goo" operator="in" result="shine0"/>
+        <feComponentTransfer in="shine0" result="shine"><feFuncA type="linear" slope=".75"/></feComponentTransfer>
         <feMerge><feMergeNode in="goo"/><feMergeNode in="shine"/></feMerge>
       </filter>
-      <g id="ferro-shape" filter="url(#ferro-goo)" fill="#08090b">
+    </defs>
+  </svg>
+  <div class="orbs" aria-hidden="true">
+    <span class="m bi" style="left:4%;top:16%;width:70px;height:70px;animation-duration:15s"></span>
+    <span class="m" style="left:22%;top:70%;width:34px;height:34px;animation-duration:11s;animation-delay:-4s"></span>
+    <span class="m bi" style="left:46%;top:8%;width:22px;height:22px;animation-duration:9s;animation-delay:-2s"></span>
+    <span class="m cr" style="left:58%;top:58%;width:96px;height:96px;animation-duration:19s;animation-delay:-7s"></span>
+    <span class="m cr" style="left:38%;top:86%;width:40px;height:40px;animation-duration:13s;animation-delay:-2s"></span>
+    <div class="ferro f1" style="left:-30px;top:78%"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <g filter="url(#ferro-goo)" fill="#000">
         <circle class="c0" cx="100" cy="106" r="30"/>
         <circle class="c0" cx="96" cy="70" r="17"/>
         <circle class="c0" cx="130" cy="86" r="16"/>
@@ -244,16 +254,24 @@
         <circle class="s3" cx="172" cy="98" r="4"/>
         <circle class="s2" cx="34" cy="104" r="4"/>
       </g>
-    </defs>
-  </svg>
-  <div class="orbs" aria-hidden="true">
-    <span class="m bi" style="left:4%;top:16%;width:70px;height:70px;animation-duration:15s"></span>
-    <span class="m" style="left:22%;top:70%;width:34px;height:34px;animation-duration:11s;animation-delay:-4s"></span>
-    <span class="m bi" style="left:46%;top:8%;width:22px;height:22px;animation-duration:9s;animation-delay:-2s"></span>
-    <span class="m cr" style="left:58%;top:58%;width:96px;height:96px;animation-duration:19s;animation-delay:-7s"></span>
-    <span class="m cr" style="left:38%;top:86%;width:40px;height:40px;animation-duration:13s;animation-delay:-2s"></span>
-    <div class="ferro f1" style="left:-30px;top:78%"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ferro-shape"/></svg></div>
-    <div class="ferro f2" style="right:2%;top:46%;width:150px;height:150px;animation-delay:-6s"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#ferro-shape"/></svg></div>
+      </svg></div>
+    <div class="ferro f2" style="right:2%;top:46%;width:150px;height:150px;animation-delay:-6s"><svg viewBox="0 0 200 200" aria-hidden="true">
+      <g filter="url(#ferro-goo)" fill="#000">
+        <circle class="c0" cx="100" cy="106" r="30"/>
+        <circle class="c0" cx="96" cy="70" r="17"/>
+        <circle class="c0" cx="130" cy="86" r="16"/>
+        <circle class="c0" cx="66" cy="92" r="15"/>
+        <circle class="c0" cx="126" cy="128" r="17"/>
+        <circle class="c0" cx="76" cy="132" r="16"/>
+        <circle class="s1" cx="150" cy="58" r="9"/>
+        <circle class="s2" cx="48" cy="150" r="8"/>
+        <circle class="s3" cx="58" cy="56" r="7"/>
+        <circle class="s4" cx="158" cy="140" r="10"/>
+        <circle class="s1" cx="104" cy="164" r="6"/>
+        <circle class="s3" cx="172" cy="98" r="4"/>
+        <circle class="s2" cx="34" cy="104" r="4"/>
+      </g>
+      </svg></div>
     <span class="m bi" style="left:86%;top:30%;width:52px;height:52px;animation-duration:13s;animation-delay:-5s"></span>
     <span class="m" style="left:92%;top:80%;width:26px;height:26px;animation-duration:10s;animation-delay:-3s"></span>
     <span class="m bi" style="left:12%;top:44%;width:18px;height:18px;animation-duration:8s;animation-delay:-6s"></span>
